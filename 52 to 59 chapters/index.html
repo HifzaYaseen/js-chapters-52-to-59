@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Events Examples</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    h2 { color: #2c3e50; }
+    img { width: 150px; margin: 5px; cursor: pointer; }
+    table { border-collapse: collapse; margin-top: 10px; }
+    table, th, td { border: 1px solid black; padding: 5px; }
+    button { margin: 2px; }
+  </style>
+</head>
+<body>
+
+<h1>52 to 59</h1>
+
+<!-- 1 alert on link click -->
+<h2>1 alert on link click</h2>
+<a href="#" onclick="linkAlert(); return false;">Click Here</a>
+
+<!-- 2 mobile images click -->
+<h2>2 mobile images click</h2>
+<img src="./Apple iPhone 15 (256 GB) - Blue.jpg" onclick="mobileAlert('Mobile 1')">
+<img src="./Apple iPhone 16 (128 Go) - Blanc.jpg" onclick="mobileAlert('Mobile 2')">
+<img src="./Free iPhone 17 Pro Max – Official Giveaway 2025.jpg" onclick="mobileAlert('Mobile 3')">
+<img src="./iPhone Air Delivers Ultra-Slim Appeal, But Raises Practical Questions!.jpg" onclick="mobileAlert('Mobile 4')">
+
+<!-- 3 student record -->
+<h2>3 student Record </h2>
+<table id="studentTable">
+  <tr>
+    <th>Name</th>
+    <th>Roll No</th>
+    <th>Action</th>
+  </tr>
+</table>
+
+<!-- 4 mouseover image change -->
+<h2>4 mouseover image change</h2>
+<img id="hoverImage" src="./678.jpg" 
+     onmouseover="changeImage()" 
+     onmouseout="resetImage()">
+
+<!-- 5 counter -->
+<h2>5 counter</h2>
+<p>Counter Value: <span id="counter">0</span></p>
+<button onclick="increaseCounter()">Increase</button>
+<button onclick="decreaseCounter()">Decrease</button>
+
+<script>
+  // 1. link alert
+  function linkAlert() {
+    alert("You clicked the link!");
+  }
+
+  // 2 mobile images alert
+  function mobileAlert(name) {
+    alert("Thanks for purchasing " + name + " with us!");
+  }
+
+  // 3 student table with delete button
+  const students = [
+    {name: "iqra", roll: "101"},
+    {name: "hifza", roll: "102"},
+    {name: "dua", roll: "103"},
+    {name: "areeba", roll: "104"},
+    {name: "raika", roll: "105"},
+    {name: "zara", roll: "106"},
+    {name: "maheen", roll: "107"},
+    {name: "urooj", roll: "108"},
+    {name: "haamza", roll: "109"},
+    {name: "alishba", roll: "110"}
+  ];
+
+  function loadStudents() {
+    const table = document.getElementById("studentTable");
+    students.forEach(student => {
+      const row = table.insertRow();
+      row.insertCell(0).innerText = student.name;
+      row.insertCell(1).innerText = student.roll;
+      const delBtn = document.createElement("button");
+      delBtn.innerText = "Delete";
+      delBtn.onclick = function() { row.remove(); }
+      row.insertCell(2).appendChild(delBtn);
+    });
+  }
+  loadStudents();
+
+  // 4 mouseover image change
+  function changeImage() {
+    document.getElementById("hoverImage").src = "./123.jpg";
+  }
+  function resetImage() {
+    document.getElementById("hoverImage").src = "./345.jpg";
+  }
+
+  // 5 counter
+  let count = 0;
+  function increaseCounter() {
+    count++;
+    document.getElementById("counter").innerText = count;
+  }
+  function decreaseCounter() {
+    count--;
+    document.getElementById("counter").innerText = count;
+  }
+</script>
+
+</body>
+</html>
